@@ -1,117 +1,107 @@
-# INTRAMURALS WEEK QUICK TRACKER
+sports_name = ["Basketball", "Volleyball", "Badminton", "Chess", "Table Tennis"]
+sports_cat  = ["Team", "Team", "Individual", "Individual", "Individual"]
 
+# -------------------------------------------------------
+#  SECTION AND COORDINATOR INPUT
+# -------------------------------------------------------
+print()
 section = input("Class section: ")
-coordinator = input("Coordinator name: ")
+while section == "":
+    print("  [Error] Section name cannot be empty. Try again.\n")
+    section = input("Class section: ")
 
-print(" ")
+coordinator = input("Coordinator name: ")
+while coordinator == "":
+    print("  [Error] Coordinator name cannot be empty. Try again.\n")
+    coordinator = input("Coordinator name: ")
+
+# -------------------------------------------------------
+#  SPORTS EVENTS DISPLAY
+# -------------------------------------------------------
+print()
 print("==========================================")
 print("   INTRAMURALS -- SPORTS EVENTS")
 print("==========================================")
 
-sports = ["Basketball", "Volleyball", "Badminton", "Chess", "Table Tennis"]
-categories = ["Team", "Team", "Individual", "Individual", "Individual"]
-
-i = 0
-while i < 5:
-    if sports[i] == "Basketball":
-        print(" 1. Basketball    [Team]")
-    elif sports[i] == "Volleyball":
-        print(" 2. Volleyball    [Team]")
-    elif sports[i] == "Badminton":
-        print(" 3. Badminton     [Individual]")
-    elif sports[i] == "Chess":
-        print(" 4. Chess         [Individual]")
-    else:
-        print(" 5. Table Tennis  [Individual]")
-    i += 1
+for i in range(5):
+    print(str(i + 1) + ". " + sports_name[i].ljust(13) + "[" + sports_cat[i] + "]")
 
 print("==========================================")
-print(" ")
+print()
 
-logged_sport = []
-logged_category = []
-logged_opponent = []
-logged_result_text = []
-logged_points = []
+# -------------------------------------------------------
+#  GAME ENTRY LOOP
+# -------------------------------------------------------
+games = []
 
-game_no = 1
-while game_no <= 4:
-    print("--- GAME " + str(game_no) + " ---")
-    sport_num = int(input("Sport number (0 to skip): "))
+for game_num in range(1, 5):
+    print("--- GAME " + str(game_num) + " ---")
+
+    sport_input = input("Sport number (0 to skip): ")
+    while not sport_input.isdigit() or int(sport_input) > 5:
+        print("  [Error] Invalid input. Enter 0–5 only. Try again.\n")
+        sport_input = input("Sport number (0 to skip): ")
+
+    sport_num = int(sport_input)
 
     if sport_num == 0:
-        print(" ")
-        game_no += 1
+        print()
         continue
 
-    if sport_num >= 1 and sport_num <= 5:
+    opponent = input("Opposing section: ")
+    while opponent == "":
+        print("  [Error] Opposing section cannot be empty. Try again.\n")
         opponent = input("Opposing section: ")
+
+    result = input("Result (W/L): ")
+    while result != "W" and result != "L":
+        print("  [Error] Invalid result. Enter W or L only. Try again.\n")
         result = input("Result (W/L): ")
 
-        result_up = result.upper()
+    if result == "W":
+        pts         = 3
+        result_label = "WIN"
+    else:
+        pts         = 0
+        result_label = "LOSS"
 
-        if result_up == "W":
-            pts = 3
-            res_text = "WIN"
-        else:
-            pts = 0
-            res_text = "LOSS"
+    games.append([sports_name[sport_num - 1], sports_cat[sport_num - 1], opponent, result_label, pts])
+    print()
 
-        logged_sport.append(sports[sport_num - 1])
-        logged_category.append(categories[sport_num - 1])
-        logged_opponent.append(opponent)
-        logged_result_text.append(res_text)
-        logged_points.append(pts)
+# -------------------------------------------------------
+#  COMPUTE TOTAL POINTS AND STANDING
+# -------------------------------------------------------
+total = 0
+for g in games:
+    total += g[4]
 
-    print(" ")
-    game_no += 1
-
-total_points = 0
-k = 0
-while k < len(logged_points):
-    total_points += logged_points[k]
-    k += 1
-
-if total_points >= 9:
+if total >= 9:
     standing = "GOLD CONTENDER"
-elif total_points >= 6:
+elif total >= 6:
     standing = "SILVER PUSH"
 else:
     standing = "KEEP FIGHTING!"
 
+# -------------------------------------------------------
+#  GAME RESULTS BOARD
+# -------------------------------------------------------
 print("=============================================")
 print("     " + section + " -- GAME RESULTS BOARD")
 print("=============================================")
 print("Coordinator : " + coordinator)
 print("---------------------------------------------")
 
-idx = 0
-display_no = 1
-while idx < len(logged_sport):
-    sport_name = logged_sport[idx]
-    cat_name = logged_category[idx]
-    opp = logged_opponent[idx]
-    res = logged_result_text[idx]
-    pts = logged_points[idx]
+for i in range(len(games)):
+    sport = games[i][0]
+    cat   = games[i][1]
+    opp   = games[i][2]
+    res   = games[i][3]
+    pts   = games[i][4]
 
-    if sport_name == "Basketball":
-        print("[" + str(display_no) + "] Basketball  [Team]")
-    elif sport_name == "Volleyball":
-        print("[" + str(display_no) + "] Volleyball  [Team]")
-    elif sport_name == "Badminton":
-        print("[" + str(display_no) + "] Badminton   [Individual]")
-    elif sport_name == "Chess":
-        print("[" + str(display_no) + "] Chess       [Individual]")
-    else:
-        print("[" + str(display_no) + "] Table Tennis [Individual]")
-
-    print("    vs " + opp + "  |  Result: " + res + "   |  Points: " + str(pts))
-    print(" ")
-
-    idx += 1
-    display_no += 1
+    cat_str = "[" + cat + "]"
+    print("[" + str(i + 1) + "] " + sport.ljust(12) + cat_str.ljust(14) + "vs " + opp + "  |  Result: " + res.ljust(4) + "  |  Points: " + str(pts))
 
 print("---------------------------------------------")
-print("Total Points   : " + str(total_points))
+print("Total Points   : " + str(total))
 print("Standing       : " + standing)
 print("=============================================")
